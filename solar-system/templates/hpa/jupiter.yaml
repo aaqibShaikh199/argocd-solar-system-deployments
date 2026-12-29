@@ -1,0 +1,1 @@
+{{ include "solar-system.hpa" (dict "root" . "name" "jupiter") }}

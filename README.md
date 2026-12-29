@@ -4,44 +4,52 @@ Production Helm chart for the Solar System microservices.
 
 Application source code lives in [argocd-solar-system-app](https://github.com/aaqibShaikh199/argocd-solar-system-app). This repository contains only the Helm chart.
 
-## Chart
+## Chart layout
 
-The chart is in [`charts/solar-system`](charts/solar-system).
+```plaintext
+solar-system/
+├── Chart.yaml
+├── values.yaml
+├── values-dev.yaml
+├── values-prod.yaml
+└── templates/
+    ├── deployment/
+    ├── service/
+    ├── ingress/
+    ├── configmap/
+    ├── secret/
+    ├── hpa/
+    ├── serviceaccount/
+    ├── namespace/
+    ├── networkpolicy/
+    └── pdb/
+```
 
-Each microservice runs in its own namespace:
-
-- `sun`
-- `earth`
-- `moon`
-- `mars`
-- `jupiter`
-- `frontend`
-
-The frontend proxies to the planet Services and is exposed as a NodePort.
+Each microservice has its own Deployment, Service, ConfigMap, Secret, HPA, and ServiceAccount template.
 
 ## Render
 
 ```bash
-helm lint charts/solar-system
-helm template solar-system charts/solar-system -f charts/solar-system/values-eks.yaml
+helm lint solar-system
+helm template solar-system solar-system -f solar-system/values-prod.yaml
 ```
 
-## Install on EKS
+## Development
 
 ```bash
-helm upgrade --install solar-system charts/solar-system \
+helm upgrade --install solar-system solar-system \
   --namespace solar-system \
   --create-namespace \
-  -f charts/solar-system/values-eks.yaml
+  -f solar-system/values-dev.yaml
 ```
 
-Then open `http://<node-public-ip>:30033/`.
-
-## Local Minikube
+## Production
 
 ```bash
-helm upgrade --install solar-system charts/solar-system \
+helm upgrade --install solar-system solar-system \
   --namespace solar-system \
   --create-namespace \
-  -f charts/solar-system/values-minikube.yaml
+  -f solar-system/values-prod.yaml
 ```
+
+On the current EKS cluster, open `http://<node-public-ip>:30033/`.

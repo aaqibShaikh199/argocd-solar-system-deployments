@@ -1,0 +1,1 @@
+{{ include "solar-system.namespace" (dict "root" . "name" "moon") }}

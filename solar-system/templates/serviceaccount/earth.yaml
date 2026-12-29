@@ -1,0 +1,1 @@
+{{ include "solar-system.serviceaccount" (dict "root" . "name" "earth") }}

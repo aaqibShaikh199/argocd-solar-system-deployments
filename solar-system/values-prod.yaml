@@ -1,0 +1,49 @@
+# Production values for aaqib-argocd-cluster.
+# Replica counts stay at 1 because the current node group has limited pod capacity.
+
+global:
+  imageRegistry: 315595832497.dkr.ecr.ap-south-1.amazonaws.com
+  imageTag: "034437c73cb3d7a43769f5468d0a2583cec7d9db"
+  imagePullPolicy: IfNotPresent
+
+podDisruptionBudget:
+  enabled: false
+
+networkPolicy:
+  enabled: true
+
+ingress:
+  enabled: false
+
+autoscaling:
+  enabled: false
+
+services:
+  sun:
+    replicaCount: 1
+    image:
+      tag: "034437c73cb3d7a43769f5468d0a2583cec7d9db"
+  earth:
+    replicaCount: 1
+    image:
+      tag: "034437c73cb3d7a43769f5468d0a2583cec7d9db"
+  moon:
+    replicaCount: 1
+    image:
+      tag: "034437c73cb3d7a43769f5468d0a2583cec7d9db"
+  mars:
+    replicaCount: 1
+    image:
+      tag: "034437c73cb3d7a43769f5468d0a2583cec7d9db"
+  jupiter:
+    replicaCount: 1
+    image:
+      tag: "034437c73cb3d7a43769f5468d0a2583cec7d9db"
+  frontend:
+    replicaCount: 1
+    image:
+      tag: "034437c73cb3d7a43769f5468d0a2583cec7d9db"
+    service:
+      type: NodePort
+      port: 80
+      nodePort: 30033
