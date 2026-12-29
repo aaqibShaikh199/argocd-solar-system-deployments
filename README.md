@@ -10,8 +10,6 @@ Application source code lives in [argocd-solar-system-app](https://github.com/aa
 solar-system/
 ├── Chart.yaml
 ├── values.yaml
-├── values-dev.yaml
-├── values-prod.yaml
 └── templates/
     ├── deployment/
     ├── service/
@@ -31,25 +29,15 @@ Each microservice has its own Deployment, Service, ConfigMap, Secret, HPA, and S
 
 ```bash
 helm lint solar-system
-helm template solar-system solar-system -f solar-system/values-prod.yaml
+helm template solar-system solar-system
 ```
 
-## Development
+## Install
 
 ```bash
 helm upgrade --install solar-system solar-system \
   --namespace solar-system \
-  --create-namespace \
-  -f solar-system/values-dev.yaml
-```
-
-## Production
-
-```bash
-helm upgrade --install solar-system solar-system \
-  --namespace solar-system \
-  --create-namespace \
-  -f solar-system/values-prod.yaml
+  --create-namespace
 ```
 
 On the current EKS cluster, open `http://<node-public-ip>:30033/`.

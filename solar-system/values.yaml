@@ -1,12 +1,11 @@
 # Default values for the Solar System chart.
-# Use values-dev.yaml or values-prod.yaml for environment-specific settings.
 
 nameOverride: ""
 fullnameOverride: ""
 
 global:
-  imageRegistry: ""
-  imageTag: "latest"
+  imageRegistry: 315595832497.dkr.ecr.ap-south-1.amazonaws.com
+  imageTag: "034437c73cb3d7a43769f5468d0a2583cec7d9db"
   imagePullPolicy: IfNotPresent
   imagePullSecrets: []
   partOf: solar-system
@@ -63,7 +62,7 @@ serviceAccount:
   annotations: {}
 
 podDisruptionBudget:
-  enabled: true
+  enabled: false
   minAvailable: 1
 
 networkPolicy:
@@ -94,10 +93,10 @@ services:
   sun:
     enabled: true
     namespace: sun
-    replicaCount: 2
+    replicaCount: 1
     image:
       repository: solar-system-sun
-      tag: ""
+      tag: "034437c73cb3d7a43769f5468d0a2583cec7d9db"
     service:
       type: ClusterIP
       port: 80
@@ -106,10 +105,10 @@ services:
   earth:
     enabled: true
     namespace: earth
-    replicaCount: 2
+    replicaCount: 1
     image:
       repository: solar-system-earth
-      tag: ""
+      tag: "034437c73cb3d7a43769f5468d0a2583cec7d9db"
     service:
       type: ClusterIP
       port: 80
@@ -118,10 +117,10 @@ services:
   moon:
     enabled: true
     namespace: moon
-    replicaCount: 2
+    replicaCount: 1
     image:
       repository: solar-system-moon
-      tag: ""
+      tag: "034437c73cb3d7a43769f5468d0a2583cec7d9db"
     service:
       type: ClusterIP
       port: 80
@@ -130,10 +129,10 @@ services:
   mars:
     enabled: true
     namespace: mars
-    replicaCount: 2
+    replicaCount: 1
     image:
       repository: solar-system-mars
-      tag: ""
+      tag: "034437c73cb3d7a43769f5468d0a2583cec7d9db"
     service:
       type: ClusterIP
       port: 80
@@ -142,10 +141,10 @@ services:
   jupiter:
     enabled: true
     namespace: jupiter
-    replicaCount: 2
+    replicaCount: 1
     image:
       repository: solar-system-jupiter
-      tag: ""
+      tag: "034437c73cb3d7a43769f5468d0a2583cec7d9db"
     service:
       type: ClusterIP
       port: 80
@@ -154,13 +153,13 @@ services:
   frontend:
     enabled: true
     namespace: frontend
-    replicaCount: 2
+    replicaCount: 1
     image:
       repository: solar-system-frontend
-      tag: ""
+      tag: "034437c73cb3d7a43769f5468d0a2583cec7d9db"
     service:
       type: NodePort
       port: 80
-      nodePort: 30080
+      nodePort: 30033
     env: {}
     secretEnv: {}
