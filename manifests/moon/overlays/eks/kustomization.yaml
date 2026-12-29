@@ -6,7 +6,7 @@ resources:
 images:
   - name: solar-system-moon
     newName: 315595832497.dkr.ecr.ap-south-1.amazonaws.com/solar-system-moon
-    newTag: "12fc219cc9ab40ede6d36c16e7684ab3580a6455"
+    newTag: "034437c73cb3d7a43769f5468d0a2583cec7d9db"
 replicas:
   - name: moon
     count: 1
