@@ -1,0 +1,39 @@
+# Local Minikube overlay. Images are built into the Minikube Docker daemon.
+
+global:
+  imageRegistry: ""
+  imageTag: "latest"
+  imagePullPolicy: Never
+
+networkPolicy:
+  enabled: false
+
+services:
+  sun:
+    replicaCount: 2
+    image:
+      tag: "latest"
+  earth:
+    replicaCount: 2
+    image:
+      tag: "latest"
+  moon:
+    replicaCount: 2
+    image:
+      tag: "latest"
+  mars:
+    replicaCount: 2
+    image:
+      tag: "latest"
+  jupiter:
+    replicaCount: 2
+    image:
+      tag: "latest"
+  frontend:
+    replicaCount: 2
+    image:
+      tag: "latest"
+    service:
+      type: NodePort
+      port: 80
+      nodePort: 30080

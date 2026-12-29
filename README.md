@@ -1,36 +1,47 @@
-# Solar System GitOps deployments
+# Solar System Helm chart
 
-Kubernetes manifests and Argo CD applications for the Solar System microservices.
+Production Helm chart for the Solar System microservices.
 
-Application source code and image builds live in [argocd-solar-system-app](https://github.com/aaqibShaikh199/argocd-solar-system-app). This repository is the desired state for the cluster.
+Application source code lives in [argocd-solar-system-app](https://github.com/aaqibShaikh199/argocd-solar-system-app). This repository contains only the Helm chart.
 
-## Layout
+## Chart
 
-- `bootstrap/` — AppProject and root Application. Apply these once to the cluster.
-- `apps/` — one Argo CD Application per microservice.
-- `manifests/<service>/base` — shared Namespace, Deployment, and Service.
-- `manifests/<service>/overlays/eks` — EKS overlay used by Argo CD.
-- `manifests/<service>/overlays/minikube` — local Minikube overlay.
+The chart is in [`charts/solar-system`](charts/solar-system).
 
-## Bootstrap Argo CD
+Each microservice runs in its own namespace:
 
-```bash
-kubectl apply -f bootstrap/project.yaml
-kubectl apply -f bootstrap/root-app.yaml
-```
+- `sun`
+- `earth`
+- `moon`
+- `mars`
+- `jupiter`
+- `frontend`
 
-Argo CD then syncs `sun`, `earth`, `moon`, `mars`, `jupiter`, and `frontend`.
+The frontend proxies to the planet Services and is exposed as a NodePort.
 
-## Image updates
-
-The app repository CI builds a changed microservice, pushes it to ECR, and updates the matching `newTag` in `manifests/<service>/overlays/eks/kustomization.yaml`. Argo CD deploys that Git change.
-
-## EKS access
-
-The frontend Service is a NodePort on `30033`:
+## Render
 
 ```bash
-kubectl get nodes -o wide
+helm lint charts/solar-system
+helm template solar-system charts/solar-system -f charts/solar-system/values-eks.yaml
 ```
 
-Open `http://<node-public-ip>:30033/`.
+## Install on EKS
+
+```bash
+helm upgrade --install solar-system charts/solar-system \
+  --namespace solar-system \
+  --create-namespace \
+  -f charts/solar-system/values-eks.yaml
+```
+
+Then open `http://<node-public-ip>:30033/`.
+
+## Local Minikube
+
+```bash
+helm upgrade --install solar-system charts/solar-system \
+  --namespace solar-system \
+  --create-namespace \
+  -f charts/solar-system/values-minikube.yaml
+```

@@ -1,0 +1,16 @@
+apiVersion: v2
+name: solar-system
+description: Production Helm chart for the Solar System microservices application.
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+kubeVersion: ">= 1.27.0"
+home: https://github.com/aaqibShaikh199/argocd-solar-system-app
+sources:
+  - https://github.com/aaqibShaikh199/argocd-solar-system-app
+  - https://github.com/aaqibShaikh199/argocd-solar-system-deployments
+keywords:
+  - solar-system
+  - microservices
+  - helm
+  - nginx

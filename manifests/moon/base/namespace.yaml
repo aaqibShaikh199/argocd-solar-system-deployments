@@ -1,8 +1,0 @@
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: moon
-  labels:
-    app: moon
-    app.kubernetes.io/name: moon
-    app.kubernetes.io/part-of: solar-system

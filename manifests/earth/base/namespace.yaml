@@ -1,8 +1,0 @@
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: earth
-  labels:
-    app: earth
-    app.kubernetes.io/name: earth
-    app.kubernetes.io/part-of: solar-system

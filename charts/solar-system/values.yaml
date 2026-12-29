@@ -1,0 +1,139 @@
+# Default values for the Solar System chart.
+# Override with values-eks.yaml or values-minikube.yaml.
+
+nameOverride: ""
+fullnameOverride: ""
+
+global:
+  imageRegistry: ""
+  imageTag: "latest"
+  imagePullPolicy: IfNotPresent
+  imagePullSecrets: []
+  partOf: solar-system
+
+revisionHistoryLimit: 5
+
+podSecurityContext: {}
+
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - NET_BIND_SERVICE
+
+containerPort: 80
+
+probes:
+  readiness:
+    path: /
+    initialDelaySeconds: 2
+    periodSeconds: 5
+    timeoutSeconds: 2
+    failureThreshold: 3
+  liveness:
+    path: /
+    initialDelaySeconds: 5
+    periodSeconds: 10
+    timeoutSeconds: 2
+    failureThreshold: 3
+  startup:
+    enabled: true
+    path: /
+    periodSeconds: 2
+    failureThreshold: 15
+
+resources:
+  requests:
+    cpu: 10m
+    memory: 16Mi
+  limits:
+    cpu: 100m
+    memory: 64Mi
+
+strategy:
+  type: RollingUpdate
+  rollingUpdate:
+    maxSurge: 1
+    maxUnavailable: 0
+
+serviceAccount:
+  create: true
+  automount: false
+  annotations: {}
+
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 1
+
+networkPolicy:
+  enabled: true
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+topologySpreadConstraints: []
+
+services:
+  sun:
+    enabled: true
+    namespace: sun
+    replicaCount: 2
+    image:
+      repository: solar-system-sun
+      tag: ""
+    service:
+      type: ClusterIP
+      port: 80
+  earth:
+    enabled: true
+    namespace: earth
+    replicaCount: 2
+    image:
+      repository: solar-system-earth
+      tag: ""
+    service:
+      type: ClusterIP
+      port: 80
+  moon:
+    enabled: true
+    namespace: moon
+    replicaCount: 2
+    image:
+      repository: solar-system-moon
+      tag: ""
+    service:
+      type: ClusterIP
+      port: 80
+  mars:
+    enabled: true
+    namespace: mars
+    replicaCount: 2
+    image:
+      repository: solar-system-mars
+      tag: ""
+    service:
+      type: ClusterIP
+      port: 80
+  jupiter:
+    enabled: true
+    namespace: jupiter
+    replicaCount: 2
+    image:
+      repository: solar-system-jupiter
+      tag: ""
+    service:
+      type: ClusterIP
+      port: 80
+  frontend:
+    enabled: true
+    namespace: frontend
+    replicaCount: 2
+    image:
+      repository: solar-system-frontend
+      tag: ""
+    service:
+      type: NodePort
+      port: 80
+      nodePort: 30080
