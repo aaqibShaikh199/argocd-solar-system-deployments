@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: sun
+  labels:
+    app: sun
+    app.kubernetes.io/name: sun
+    app.kubernetes.io/part-of: solar-system

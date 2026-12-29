@@ -1,0 +1,12 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mars
+  namespace: mars
+spec:
+  template:
+    spec:
+      containers:
+        - name: mars
+          image: solar-system-mars:latest
+          imagePullPolicy: Never

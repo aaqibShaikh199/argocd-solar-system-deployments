@@ -1,0 +1,12 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: moon
+  namespace: moon
+spec:
+  template:
+    spec:
+      containers:
+        - name: moon
+          image: solar-system-moon:latest
+          imagePullPolicy: Never

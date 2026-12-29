@@ -1,0 +1,12 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: earth
+  namespace: earth
+spec:
+  template:
+    spec:
+      containers:
+        - name: earth
+          image: solar-system-earth:latest
+          imagePullPolicy: Never

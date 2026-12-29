@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: sun
+  namespace: sun
+  labels:
+    app: sun
+    app.kubernetes.io/name: sun
+    app.kubernetes.io/part-of: solar-system
+spec:
+  selector:
+    app: sun
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+  type: ClusterIP

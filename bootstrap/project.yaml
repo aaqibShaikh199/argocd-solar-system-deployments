@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: solar-system
+  namespace: argocd
+  labels:
+    app.kubernetes.io/part-of: solar-system
+spec:
+  description: Solar System microservices managed by Argo CD
+  sourceRepos:
+    - https://github.com/aaqibShaikh199/argocd-solar-system-deployments.git
+  destinations:
+    - namespace: argocd
+      server: https://kubernetes.default.svc
+    - namespace: sun
+      server: https://kubernetes.default.svc
+    - namespace: earth
+      server: https://kubernetes.default.svc
+    - namespace: moon
+      server: https://kubernetes.default.svc
+    - namespace: mars
+      server: https://kubernetes.default.svc
+    - namespace: jupiter
+      server: https://kubernetes.default.svc
+    - namespace: frontend
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+  namespaceResourceWhitelist:
+    - group: "*"
+      kind: "*"

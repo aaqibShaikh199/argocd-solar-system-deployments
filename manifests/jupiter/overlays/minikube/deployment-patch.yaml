@@ -1,0 +1,12 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jupiter
+  namespace: jupiter
+spec:
+  template:
+    spec:
+      containers:
+        - name: jupiter
+          image: solar-system-jupiter:latest
+          imagePullPolicy: Never
