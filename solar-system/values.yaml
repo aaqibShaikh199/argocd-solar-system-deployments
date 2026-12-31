@@ -96,7 +96,7 @@ services:
   sun:
     enabled: true
     namespace: sun
-    replicaCount: 1
+    replicaCount: 10
     image:
       repository: solar-system-sun
       tag: "034437c73cb3d7a43769f5468d0a2583cec7d9db"
